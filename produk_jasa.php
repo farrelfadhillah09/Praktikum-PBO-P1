@@ -1,9 +1,13 @@
 <?php
-
 // Panggil file Jasa.php
 require_once('./Jasa.php');
+require_once('./virtualaccount.php');
+require_once('./qris.php');
 
 use Pbo\marketplace\Jasa;
+use Pbo\marketplace\virtualaccount;
+use Pbo\marketplace\Qris;
+
 
 // Object
 $jasa = new Jasa();
@@ -31,5 +35,6 @@ echo "<br>";
 echo "Total harga setelah pajak: Rp. " . $produk->total();
 echo "<br>";
 
-echo "Metode Pembayaran: " . $produk->payment("transfer");
+echo "Metode Pembayaran: " . $produk->payment(new virtualaccount());
 echo "<br>";
+echo "Metode Pembayaran: " . $produk->payment(new Qris());
