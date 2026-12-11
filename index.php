@@ -6,7 +6,7 @@ require('./PropertyConstant.php');
 use Pbo\marketplace\Produk;
 
 // Object
-$produk = new Produk();
+// $produk = new Produk();
 
 $produk->setKode('P0001')
        ->setNama('Laptop')
